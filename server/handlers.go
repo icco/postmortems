@@ -257,7 +257,7 @@ func absURL(p string) string {
 	if p == "" {
 		p = "/"
 	}
-	return canonicalBase.JoinPath(p).String()
+	return canonicalBase.ResolveReference(&url.URL{Path: p}).String()
 }
 
 var (
@@ -955,7 +955,7 @@ func sitemapHandler(dir string) http.HandlerFunc {
 		}
 
 		base := baseURL(r)
-		at := func(p ...string) string { return base.JoinPath(p...).String() }
+		at := func(p ...string) string { return base.ResolveReference(&url.URL{Path: strings.Join(p, "/")}).String() }
 
 		urls := []sitemapURL{
 			{Loc: at("/"), ChangeFreq: "daily", Priority: "1.0"},
