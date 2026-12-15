@@ -163,7 +163,7 @@ func reportingHeaders(next http.Handler) http.Handler {
 func secureOptions() secure.Options {
 	csp := strings.Join([]string{
 		"default-src 'self'",
-		"script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
+		"script-src 'self' https://cdn.jsdelivr.net https://unpkg.com",
 		"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
 		"img-src 'self' data:",
 		"font-src 'self' data: https://cdn.jsdelivr.net",

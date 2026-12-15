@@ -6,7 +6,6 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="origin">
   <title>{{template "title" .}}</title>
   <meta name="description" content="{{ firstNonEmpty .Meta.Description "A public repository of incident reports with annotated metadata and summaries of public postmortem documents." }}">
   <meta name="keywords"
@@ -100,28 +99,7 @@
       </nav>
     </div>
   </footer>
-  <script type="module">
-    import { onCLS, onINP, onLCP, onFCP, onTTFB }
-      from 'https://unpkg.com/web-vitals@5?module';
-
-    const ENDPOINT = 'https://reportd.natwelch.com/analytics/postmortems';
-
-    function send(metric) {
-      try {
-        const body = JSON.stringify(metric);
-        if (navigator.sendBeacon) {
-          if (navigator.sendBeacon(ENDPOINT, body)) return;
-        }
-        fetch(ENDPOINT, { body, method: 'POST', keepalive: true, mode: 'no-cors' });
-      } catch (_) { /* analytics failures must never break the page */ }
-    }
-
-    onCLS(send);
-    onFCP(send);
-    onINP(send);
-    onLCP(send);
-    onTTFB(send);
-  </script>
+  <script type="module" src="/vitals.js"></script>
 </body>
 
 </html>
