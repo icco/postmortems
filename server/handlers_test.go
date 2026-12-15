@@ -508,3 +508,25 @@ func TestIsClientDisconnect(t *testing.T) {
 		})
 	}
 }
+
+func TestContentSecurityPolicy(t *testing.T) {
+	h := New(Options{Logger: zap.NewNop().Sugar(), Dir: "testdata"})
+
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "https://postmortems.app/healthz", nil))
+
+	want := "default-src 'self'; " +
+		"script-src 'self' https://cdn.jsdelivr.net https://unpkg.com; " +
+		"style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
+		"img-src 'self' data:; " +
+		"font-src 'self' data: https://cdn.jsdelivr.net; " +
+		"connect-src 'self' https://reportd.natwelch.com https://cdn.jsdelivr.net; " +
+		"object-src 'none'; " +
+		"base-uri 'self'; " +
+		"frame-ancestors 'none'; " +
+		"report-uri https://reportd.natwelch.com/report/postmortems; " +
+		"report-to default"
+	if diff := cmp.Diff(want, w.Header().Get("Content-Security-Policy")); diff != "" {
+		t.Errorf("Content-Security-Policy mismatch (-want +got):\n%s", diff)
+	}
+}
