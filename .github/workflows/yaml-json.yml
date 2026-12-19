@@ -12,7 +12,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: reviewdog/action-yamllint@020fba38ce9fed550c704d933aeeb7d6360f7d47 # v1.26.0
+      - uses: reviewdog/action-yamllint@b2c5cf322ce44e2ef076279842f3feb41ae92a70 # v1.26.1
         with:
           github_token: ${{ secrets.github_token }}
           reporter: github-pr-check
@@ -49,7 +49,7 @@ jobs:
           done
       - name: Commit formatting changes
         if: github.event_name == 'pull_request'
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: 'style: format YAML and JSON with yq'
           # The default GITHUB_TOKEN cannot edit files under .github/workflows.
